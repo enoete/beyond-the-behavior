@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Behavior: Understanding and Supporting Neurodiverse Children</title>
+<meta property="og:title" content="Beyond the Behavior: Understanding and Supporting Neurodiverse Children">
+<meta property="og:description" content="Early childhood professional development: behaviour as communication, for every adult who meets our children.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&amp;display=swap">
+<style>
+:root {
+  --ink: #22303F;
+  --ink-soft: #55697C;
+  --cream: #FBF6EE;
+  --paper: #FFFCF7;
+  --coral: #B8452C;
+  --coral-soft: #F8DFD7;
+  --teal: #1F7A74;
+  --teal-soft: #D4E9E7;
+  --gold: #7A5207;
+  --gold-soft: #FAE9C6;
+  --purple: #5B4A93;
+  --purple-soft: #E4DFF5;
+  --green: #276F4B;
+  --green-soft: #D7EADF;
+  --red: #A8291C;
+  --red-soft: #F6D9D5;
+  --amber: #7A5207;
+}
+
+body { font-family: 'Nunito Sans', Verdana, sans-serif; color: var(--ink); }
+
+h1, h2, h3, p, ul, ol { margin: 0; }
+
+section {
+  width: 1920px; height: 1080px; padding: 128px;
+  box-sizing: border-box; background: var(--cream);
+  display: flex; flex-direction: column; gap: 28px;
+}
+section.dark { background: var(--ink); color: var(--cream); }
+section.teal { background: var(--teal); color: #F2FBFA; }
+section.coral { background: var(--coral); color: #FDF2EE; }
+section.paper { background: var(--paper); }
+section.center { justify-content: center; }
+section.foot { padding-bottom: 160px; }
+
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 104px; font-weight: 600; line-height: 1.06; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 70px; font-weight: 600; line-height: 1.1; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 38px; font-weight: 600; line-height: 1.18; }
+p { font-size: 30px; line-height: 1.45; }
+
+.lead { font-size: 42px; line-height: 1.33; }
+.small { font-size: 25px; line-height: 1.4; color: var(--ink-soft); }
+section.dark .small { color: #B6C6D3; }
+section.teal .small { color: #E8F7F5; }
+section.coral .small { color: #FBE9E3; }
+
+.eyebrow {
+  font-size: 25px; font-weight: 800; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--coral);
+}
+section.dark .eyebrow { color: #F0B98E; }
+section.teal .eyebrow, section.coral .eyebrow { color: #FEF3E0; }
+
+/* Light surfaces always carry dark text, whatever the slide behind them is. */
+.card, .chip, .note, .swap, .scen, .pill { color: var(--ink); }
+
+.tagrow { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.tag {
+  font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+  color: #FDF2EE; background: var(--coral); padding: 10px 26px; border-radius: 999px;
+}
+.tag.time { background: var(--gold-soft); color: var(--gold); }
+.tag.grp { background: var(--purple); color: #F3F0FC; }
+
+.row { display: flex; gap: 22px; }
+.row.grow > div { flex: 1; }
+.col { display: flex; flex-direction: column; gap: 18px; }
+.spacer { flex: 1; }
+
+.card {
+  background: var(--paper); border: 2px solid #E3DAC9;
+  border-top: 10px solid var(--teal); border-radius: 12px;
+  padding: 28px; display: flex; flex-direction: column; gap: 12px;
+}
+.card.coral { border-top-color: var(--coral); }
+.card.gold { border-top-color: var(--gold); }
+.card.purple { border-top-color: var(--purple); }
+.card.green { border-top-color: var(--green); }
+.card.plain { border-top-color: #9DAEBB; }
+.card .body { font-size: 28px; line-height: 1.4; }
+.card .mini { font-size: 24px; line-height: 1.35; color: var(--ink-soft); }
+.card .num {
+  font-family: 'Rubik', Arial, sans-serif; font-size: 42px; font-weight: 700;
+  line-height: 1; color: var(--teal);
+}
+.card.coral .num { color: var(--coral); }
+.card.gold .num { color: var(--gold); }
+.card.purple .num { color: var(--purple); }
+.card.green .num { color: var(--green); }
+
+.see { background: var(--coral-soft); border: none; border-left: 10px solid var(--coral); }
+.help { background: var(--green-soft); border: none; border-left: 10px solid var(--green); }
+.notx { background: #ECE6DB; border: none; border-left: 10px solid #8A94A0; }
+.see .h, .help .h, .notx .h {
+  font-size: 25px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+}
+.see .h { color: #8F3522; }
+.help .h { color: var(--green); }
+.notx .h { color: #5C6873; }
+.see ul, .help ul, .notx ul { padding-left: 30px; }
+.see li, .help li, .notx li { font-size: 28px; line-height: 1.45; }
+
+.note {
+  background: var(--gold-soft); border-left: 10px solid var(--gold);
+  border-radius: 8px; padding: 20px 28px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.note .label {
+  font-size: 24px; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+}
+.note .line { font-size: 29px; line-height: 1.4; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 14px; }
+.chip {
+  font-size: 29px; font-weight: 700; background: var(--paper);
+  border: 2px solid #D8CEBC; border-radius: 999px; padding: 12px 28px;
+}
+.chip.t { background: var(--teal-soft); border-color: var(--teal-soft); }
+.chip.p { background: var(--purple-soft); border-color: var(--purple-soft); }
+.chip.g { background: var(--gold-soft); border-color: var(--gold-soft); }
+.chip.c { background: var(--coral-soft); border-color: var(--coral-soft); }
+
+.swap { border-radius: 10px; padding: 20px 28px; display: flex; flex-direction: column; gap: 6px; }
+.swap.bad { background: #ECE6DB; }
+.swap.good { background: var(--green-soft); }
+.swap .label {
+  font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+}
+.swap.bad .label { color: #5C6873; }
+.swap.good .label { color: var(--green); }
+.swap .line { font-size: 34px; line-height: 1.3; font-weight: 600; }
+
+.scen {
+  background: var(--paper); border: 2px solid #E3DAC9; border-radius: 10px;
+  padding: 18px 26px; display: flex; gap: 20px; align-items: center;
+}
+.scen .n {
+  font-family: 'Rubik', Arial, sans-serif; font-size: 34px; font-weight: 700;
+  color: var(--coral); width: 46px;
+}
+.scen .t { font-size: 29px; line-height: 1.35; }
+
+.lights { display: flex; gap: 20px; }
+.light {
+  flex: 1; border-radius: 14px; padding: 24px 28px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.light.r { background: var(--red-soft); border-left: 14px solid var(--red); color: var(--ink); }
+.light.y { background: var(--gold-soft); border-left: 14px solid var(--gold); color: var(--ink); }
+.light.g { background: var(--green-soft); border-left: 14px solid var(--green); color: var(--ink); }
+.light .nm { font-family: 'Rubik', Arial, sans-serif; font-size: 36px; font-weight: 700; }
+.light.r .nm { color: var(--red); }
+.light.y .nm { color: var(--gold); }
+.light.g .nm { color: var(--green); }
+.light .ds { font-size: 27px; line-height: 1.38; }
+
+.story { font-size: 31px; line-height: 1.5; }
+.story b { color: var(--coral); }
+.pull {
+  font-family: 'Rubik', Arial, sans-serif; font-size: 48px;
+  font-weight: 500; line-height: 1.25;
+}
+.big { font-family: 'Rubik', Arial, sans-serif; font-size: 84px; font-weight: 600; line-height: 1.08; }
+
+.foot-note {
+  position: absolute; left: 128px; bottom: 64px; width: 1664px;
+  font-size: 24px; color: var(--ink-soft);
+}
+section.dark .foot-note { color: #9FB2C0; }
+
+.fragment { opacity: 0; transition: opacity 0.3s ease; }
+.fragment.visible { opacity: 1; }
+
+/* ---- standalone viewer ---- */
+html, body { margin:0; height:100%; background:#11181F; overflow:hidden; }
+#stage { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+#deck { position:relative; width:1920px; height:1080px; transform-origin:center center; flex:none; }
+#deck > section { position:absolute; inset:0; display:none; }
+#deck > section.active { display:flex; animation:in .35s ease both; }
+#deck > section aside { display:none; }
+@keyframes in { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { #deck > section.active { animation:none; } }
+#bar { position:fixed; left:0; right:0; bottom:0; display:flex; gap:8px; align-items:center; justify-content:center;
+  padding:10px; font:600 14px 'Nunito Sans',sans-serif; color:#DCE4EA; background:linear-gradient(transparent,rgba(0,0,0,.55));
+  opacity:0; transition:opacity .25s; }
+body:hover #bar, #bar:focus-within { opacity:1; }
+#bar button { font:inherit; color:inherit; background:rgba(255,255,255,.12); border:0; border-radius:6px; padding:8px 14px; cursor:pointer; }
+#bar button:hover { background:rgba(255,255,255,.24); }
+#bar button:focus-visible { outline:2px solid #F0B98E; outline-offset:2px; }
+#count { min-width:70px; text-align:center; }
+#notes { position:fixed; left:0; right:0; bottom:56px; margin:0 auto; max-width:900px; max-height:35vh; overflow:auto;
+  background:rgba(17,24,31,.94); color:#E8EEF2; font:17px/1.5 'Nunito Sans',sans-serif; padding:16px 22px; border-radius:10px; display:none; }
+body.show-notes #notes { display:block; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+<section id="cover" class="dark center" data-transition="fade">
+<p class="eyebrow">Early childhood · professional development</p>
+<h1>Beyond the<br>Behavior</h1>
+<p class="lead" style="color:#F0B98E">Understanding and supporting neurodiverse children</p>
+<p class="big" style="font-size:52px; color:#FBF6EE">Every behavior has a story.</p>
+<p class="small">For everyone who meets our children: teachers · assistants · security officers · cooks · cleaners · bus drivers · office staff · parents</p>
+<p class="small" style="color:#F0B98E">Keimon Archibald-Lake · Learning Specialist, St. Kitts Spectrum Services Centre · Tuesday, 8 December 2026</p>
+<aside>Open by naming who is in the room — this is deliberately not a teachers-only session. Say it plainly: a child meets fifteen adults before lunch, and any one of them can change how that day goes. Set the tone that nobody needs a diagnosis, a qualification or clinical language to use what we cover today. Tell them there will be games, votes and group work, and that you will be asking them to move and to talk.</aside>
+</section>
+<section id="icebreaker">
+<div class="tagrow"><p class="tag">Let’s start with you</p><p class="tag time">5 minutes</p></div>
+<h2>What do you see?</h2>
+<div class="row grow">
+<div class="card coral"><p class="body" style="font-size:30px">A child is crying and refuses to sit.</p></div>
+<div class="card coral"><p class="body" style="font-size:30px">A child runs out of the classroom.</p></div>
+<div class="card coral"><p class="body" style="font-size:30px">A child cannot follow instructions or the routine.</p></div>
+<div class="card coral"><p class="body" style="font-size:30px">A child cannot join in group activities.</p></div>
+</div>
+<p class="lead"><b>What is your first thought?</b> Hands up for one.</p>
+<div class="chips">
+<p class="chip">A · Disrespectful</p>
+<p class="chip">B · Poorly behaved</p>
+<p class="chip">C · Needs discipline</p>
+<p class="chip">D · Something else may be causing this</p>
+</div>
+<aside>Read the four situations out loud slowly, then take the vote with a real show of hands for each option. Count them. Expect a spread, and expect some people to be a little embarrassed about choosing A, B or C. Be warm about it: say out loud that those thoughts are honest and almost everyone has had them, including you. That honesty is what makes the rest of the session safe. Do not reveal any judgement yet; the next slide does the turn.</aside>
+</section>
+<section id="key-message-1" class="coral center" data-transition="push">
+<p class="eyebrow">Key message</p>
+<h1 style="font-size:88px">Behavior is what we see.<br>The reason behind it is<br>what we must understand.</h1>
+<aside>Let this sit for a beat before you speak over it. Then one sentence only: nothing today asks anyone to excuse behaviour or to drop expectations. It asks us to find out what is driving it first, because the response we choose depends entirely on the reason.</aside>
+</section>
+<section id="neurodiverse">
+<p class="eyebrow">The word you keep hearing</p>
+<h2>What does <i>neurodiverse</i> mean?</h2>
+<p class="lead">Some children think, learn, communicate, move and process information differently from others.</p>
+<div class="chips">
+<p class="chip t">Autism Spectrum Disorder</p>
+<p class="chip p">ADHD</p>
+<p class="chip g">Speech and language delays</p>
+<p class="chip c">Learning disabilities</p>
+<p class="chip t">Sensory processing difficulties</p>
+<p class="chip p">Developmental delays</p>
+<p class="chip g">Intellectual disabilities</p>
+</div>
+<div class="spacer"></div>
+<div class="note">
+<p class="label">Remember</p>
+<p class="line" style="font-size:40px"><b>Different does not mean less capable.</b></p>
+</div>
+<aside>Keep this plain and short — the room includes people who have never heard the word before and people who use it every day. Say that these are not labels for difficult children; they are descriptions of how a brain is wired. Nobody in this room is being asked to diagnose anything. We are being asked to notice, to adjust and to respond. The line at the bottom is worth saying twice.</aside>
+</section>
+<section id="team-game" class="dark">
+<div class="tagrow"><p class="tag grp">Round 1 · in teams</p><p class="tag time">6 minutes</p></div>
+<h2 style="color:#FBF6EE">What hidden reason might explain a child’s behavior?</h2>
+<div class="row grow">
+<div class="card" style="background:#2E4052; border-color:#3F5366; border-top-color:#F0B98E; color:#FBF6EE">
+<p class="num" style="color:#F0B98E">1</p><h3 style="color:#FBF6EE">Split into teams</h3>
+<p class="body">Mix the tables — a cook, a teacher, a security officer and a parent on the same team.</p>
+</div>
+<div class="card" style="background:#2E4052; border-color:#3F5366; border-top-color:#F0B98E; color:#FBF6EE">
+<p class="num" style="color:#F0B98E">2</p><h3 style="color:#FBF6EE">Three minutes</h3>
+<p class="body">List as many hidden reasons as you can for a child who hits, screams or runs.</p>
+</div>
+<div class="card" style="background:#2E4052; border-color:#3F5366; border-top-color:#F0B98E; color:#FBF6EE">
+<p class="num" style="color:#F0B98E">3</p><h3 style="color:#FBF6EE">Longest list wins</h3>
+<p class="body">Read them out. No repeats — if another team said it, you lose it.</p>
+</div>
+</div>
+<p class="lead" style="color:#F0B98E">You will be surprised how many you find. Keep your list — we come back to it.</p>
+<aside>Mixing the teams is the whole point here: the cook who sees the child at lunch and the security officer who sees them at the gate notice things the classroom teacher never sees. Say that out loud when you form the teams. Keep score on the board. The lists they produce will cover most of what the iceberg slide is about to show, so when you get there you can point back and say the room already knew this. If a team offers something like "he is just spoiled", take it without judgement and ask what would have to be true for that to be the answer.</aside>
+</section>
+<section id="iceberg" class="paper">
+<p class="eyebrow">The iceberg of behavior</p>
+<h2>We only ever see the tip</h2>
+<div class="row" style="flex:1; gap:34px">
+<svg aria-label="An iceberg: a small jagged tip above the waterline and a far larger mass hidden below the water" width="600" height="600" viewBox="0 0 760 660" style="width:600px; height:600px"><rect x="0" y="0" width="760" height="212" fill="#E8F2F7"/><rect x="0" y="212" width="760" height="448" fill="#BDDCEA"/><path d="M300 212 L215 300 L170 420 L232 548 L380 602 L548 530 L602 392 L540 268 L480 212 Z" fill="#D9EDF7" stroke="#6E99B3" stroke-width="3" stroke-linejoin="round"/><g stroke="#A8C9DC" stroke-width="3" fill="none"><path d="M300 240 L360 330 L320 440 L380 530"/><path d="M480 250 L430 340 L500 420 L470 520"/><path d="M215 330 L300 390 L250 470"/></g><path d="M352 48 L318 122 L300 212 L480 212 L420 96 L392 136 Z" fill="#FBFDFE" stroke="#6E99B3" stroke-width="3" stroke-linejoin="round"/><g stroke="#C9DCE7" stroke-width="3" fill="none"><path d="M352 60 L366 212"/><path d="M416 110 L398 212"/></g><path d="M0 212 H760" stroke="#2B6B8F" stroke-width="5"/></svg>
+<div class="col" style="flex:1; gap:22px">
+<div class="card see" style="flex:1">
+<p class="h">Above the water — what we see</p>
+<ul><li>Hitting</li><li>Crying</li><li>Running away</li><li>Shouting</li><li>Refusing work</li></ul>
+</div>
+<div class="card help" style="flex:1.5">
+<p class="h">Below the water — what may be underneath</p>
+<ul><li>Anxiety &nbsp;·&nbsp; Communication difficulties</li><li>Sensory overload &nbsp;·&nbsp; Frustration</li><li>Attention difficulties</li><li>Difficulty understanding instructions</li><li>Hunger or fatigue &nbsp;·&nbsp; Processing delay</li></ul>
+</div>
+</div>
+</div>
+<aside>Point back to the lists the teams just made — most of what they shouted out is already sitting below the waterline here. The sentence worth saying: everything above the water is loud, fast and easy to punish, and everything below it is quiet, slow and easy to miss. We respond to what is loud. That is human, and it is also why children like Jamal get labelled. Hold the slide long enough for people to read the lower list themselves.</aside>
+</section>
+<section id="iceberg-sort" class="teal">
+<div class="tagrow"><p class="tag" style="background:#FEF3E0; color:#22303F">Staff reflection</p><p class="tag time">4 minutes</p></div>
+<h2 style="color:#F2FBFA">If you could not express yourself, how would you feel?</h2>
+<div class="row grow">
+<div class="card" style="background:#1A6660; border-color:#2E8A83; border-top-color:#FEF3E0; color:#F2FBFA">
+<h3 style="color:#F2FBFA">Think of a time</h3>
+<p class="body">You knew exactly what you needed, and nobody understood you. A language you did not speak. A form you could not read. Pain you could not describe.</p>
+</div>
+<div class="card" style="background:#1A6660; border-color:#2E8A83; border-top-color:#FEF3E0; color:#F2FBFA">
+<h3 style="color:#F2FBFA">What did you feel?</h3>
+<p class="body">Turn to the person beside you. One word each. Say it out loud.</p>
+</div>
+<div class="card" style="background:#1A6660; border-color:#2E8A83; border-top-color:#FEF3E0; color:#F2FBFA">
+<h3 style="color:#F2FBFA">What did you do?</h3>
+<p class="body">Did you stay calm and polite? Or did your voice rise, did you give up, did you walk away?</p>
+</div>
+</div>
+<p class="lead" style="color:#FEF3E0">Now imagine being four years old, and that is every single day.</p>
+<aside>Take the one-word answers out loud and write them on the board: frustrated, angry, stupid, embarrassed, invisible, like giving up. Then point at the board and say that this list is exactly what sits under the waterline for a child with no words. Adults in this situation raise their voice or walk out, and we understand completely when they do. A four-year-old does the same thing and we call it bad behaviour. Do not rush this one — the room usually goes quiet here, and that quiet is doing the work.</aside>
+</section>
+<section id="speech">
+<p class="eyebrow">Profile 1 of 5</p>
+<h2>Speech and language delays</h2>
+<div class="row" style="flex:1; gap:26px">
+<div class="card see" style="flex:1">
+<p class="h">What you might see</p>
+<ul><li>Hitting instead of talking</li><li>Screaming</li><li>Very few words</li><li>Difficulty explaining what they need</li></ul>
+</div>
+<div class="card help" style="flex:1">
+<p class="h">How you can help</p>
+<ul><li>Use simple language</li><li>Give extra time to respond</li><li>Use pictures and gestures</li><li>Praise every attempt to communicate</li></ul>
+</div>
+</div>
+<div class="note">
+<p class="label">The link back to the iceberg</p>
+<p class="line">The hitting <b>is</b> the sentence. It is the only way this child has to say “I want that” or “stop”.</p>
+</div>
+<aside>This is the clearest example of behaviour as communication, so make it the anchor the room remembers. "Give extra time to respond" is the one adults find hardest — count silently to ten before you repeat yourself, because most of us refill the silence in about two seconds and the child never gets to finish forming the words. Point out that praising an attempt means praising a gesture, a point or a sound, not just a correct word.</aside>
+</section>
+<section id="adhd">
+<p class="eyebrow">Profile 2 of 5</p>
+<h2>ADHD</h2>
+<div class="row" style="flex:1; gap:22px">
+<div class="card see" style="flex:1">
+<p class="h">What you might see</p>
+<ul><li>Constant movement</li><li>Blurting out answers</li><li>Difficulty waiting turns</li><li>Easily distracted</li></ul>
+</div>
+<div class="card notx" style="flex:1">
+<p class="h">What it is not</p>
+<ul><li>Laziness</li><li>Rudeness</li><li>Intentional disobedience</li></ul>
+</div>
+<div class="card help" style="flex:1">
+<p class="h">How you can help</p>
+<ul><li>Give short instructions</li><li>Break tasks into smaller steps</li><li>Use movement breaks</li><li>Reinforce positive behavior</li></ul>
+</div>
+</div>
+<div class="note">
+<p class="label">Say it plainly</p>
+<p class="line">This child is not choosing not to wait. The part of the brain that does the waiting is still being built.</p>
+</div>
+<aside>The middle column is the one that changes minds, so give it time. Ask the room who has described a child as lazy or rude this term — then move on quickly without making anyone answer, because the point lands without the confession. "Movement breaks" needs an example for the non-teaching staff: carrying a basket to the office, handing out cups at lunch, two laps of the yard. A cook or a security officer can offer one of those just as easily as a teacher can.</aside>
+</section>
+<section id="asd">
+<p class="eyebrow">Profile 3 of 5</p>
+<h2>Autism Spectrum Disorder</h2>
+<div class="row" style="flex:1; gap:26px">
+<div class="card see" style="flex:1">
+<p class="h">What you might see</p>
+<ul><li>Limited eye contact</li><li>Repetitive behaviors</li><li>Difficulty with social interactions</li><li>Upset by changes in routine</li></ul>
+</div>
+<div class="card help" style="flex:1">
+<p class="h">How you can help</p>
+<ul><li>Maintain predictable routines</li><li>Use visual schedules</li><li>Prepare children for changes</li><li>Speak clearly and calmly</li></ul>
+</div>
+</div>
+<div class="note">
+<p class="label">A small thing that matters</p>
+<p class="line">A child looking away may be listening harder. Looking at your face can take up all the room they have left for your words.</p>
+</div>
+<aside>Warn the room gently about "look at me when I am talking to you" — it is said with good intentions everywhere, and for some children it makes listening harder, not easier. On preparing for change: a bus driver changing route, a cook serving a different lunch, an assembly replacing free play. Each of those is a change in routine and each of those adults can give a child a heads-up. Tell them you will come back to this later with a game that makes it felt rather than explained — that is the communication challenge, further on.</aside>
+</section>
+<section id="regulation-intro" class="paper">
+<div class="tagrow"><p class="tag">Game · everybody stands</p><p class="tag time">15 minutes</p></div>
+<h2>The Feelings Traffic Light</h2>
+<div class="lights" style="flex:1">
+<div class="light g">
+<p class="nm">🟢 Green light</p>
+<p class="ds">Calm. Ready to learn. Thinking clearly.</p>
+</div>
+<div class="light y">
+<p class="nm">🟡 Yellow light</p>
+<p class="ds">Frustrated, worried or excited. Beginning to lose control.</p>
+</div>
+<div class="light r">
+<p class="nm">🔴 Red light</p>
+<p class="ds">Angry, overwhelmed, crying, shouting. Unable to think clearly.</p>
+</div>
+</div>
+<div class="note">
+<p class="label">How we play</p>
+<p class="line">I read a situation. You <b>move</b> to the colour you would feel. Red corner, yellow middle, green by the door.</p>
+</div>
+<aside>Put the three coloured cards or paper circles up in three parts of the room before you start, and make people physically move rather than raise a hand — standing up changes the energy and you are about half an hour in, which is exactly when a room starts to sag. Explain the three colours in your own words first and check nobody is confused. This is also a strategy they can take straight into a classroom with four-year-olds, so say that: today you are learning it by playing it.</aside>
+</section>
+<section id="scenarios">
+<div class="tagrow"><p class="tag">Move to your colour</p><p class="tag time">7 minutes</p></div>
+<h2>Which light are you?</h2>
+<div class="col" style="flex:1; gap:14px">
+<div class="scen"><p class="n">1</p><p class="t">You have carefully planned an activity, and it is suddenly cancelled.</p></div>
+<div class="scen"><p class="n">2</p><p class="t">Someone criticises your work in front of your coworkers.</p></div>
+<div class="scen"><p class="n">3</p><p class="t">You are running late and you cannot find your keys.</p></div>
+<div class="scen"><p class="n">4</p><p class="t">A child you have been helping finally succeeds.</p></div>
+<div class="scen"><p class="n">5</p><p class="t">You are trying to concentrate while several people talk at once.</p></div>
+</div>
+<p class="lead">After each one: <b>Why that colour?</b> &nbsp;and&nbsp; <b>What would help you get back to green?</b></p>
+<aside>Read one at a time and wait for everyone to move before you ask anything. The two questions after each scenario matter more than the moving — ask two or three people why they chose their colour, and listen for how differently people react to the same event, because that is the point. Number four is the one not to skip: green is a feeling too, and people often forget that regulation is not only about calming down. Number five usually splits the room between teaching and non-teaching staff.</aside>
+</section>
+<section id="challenge-round" class="coral">
+<div class="tagrow"><p class="tag" style="background:#FEF3E0; color:#22303F">Challenge round</p><p class="tag time">3 minutes</p></div>
+<h2 style="color:#FDF2EE">🔴 “You have been interrupted all day, the noise level is high, and you are feeling overwhelmed.”</h2>
+<p class="lead" style="color:#FEF3E0">In your teams: what would actually get you back to green?</p>
+<div class="chips">
+<p class="chip">Deep breathing</p>
+<p class="chip">Asking for help</p>
+<p class="chip">Taking a movement break</p>
+<p class="chip">Positive self-talk</p>
+<p class="chip">Going to a quiet space</p>
+</div>
+<div class="spacer"></div>
+<p class="big" style="font-size:46px; color:#FDF2EE">Every one of these is something we can teach a child.</p>
+<aside>Let the teams brainstorm before you show the chips, then reveal them and add whatever the room came up with. The closing line is the hinge of the whole session: the strategies adults use are the strategies children have to be taught, one at a time, over years. Ask who was taught any of these deliberately as a child — very few hands go up, and that is a useful silence before the reflection slide.</aside>
+</section>
+<section id="regulation-reflection" class="dark center">
+<p class="eyebrow">Two questions to sit with</p>
+<h2 class="pull" style="color:#FBF6EE; font-size:52px">If adults sometimes struggle to regulate their emotions, how difficult might it be for a four- or five-year-old whose brain is still developing?</h2>
+<div style="height:20px"></div>
+<h2 class="pull" style="color:#F0B98E; font-size:52px">When a child is in the red zone, do they need punishment — or do they need support and co-regulation?</h2>
+<aside>Read both slowly and do not answer either one. Let the room answer them, or let them sit unanswered. If you want one line afterwards, make it this: a child in the red zone cannot access the part of the brain that learns the lesson, so a consequence delivered in that moment teaches nothing. Co-regulation means a calm adult beside them first, and the conversation afterwards.</aside>
+</section>
+<section id="learning-to">
+<p class="eyebrow">Still being built</p>
+<h2>Young children are learning to…</h2>
+<div class="row grow">
+<div class="card"><h3>Wait</h3></div>
+<div class="card gold"><h3>Share</h3></div>
+<div class="card coral"><h3>Manage frustration</h3></div>
+<div class="card purple"><h3>Control impulses</h3></div>
+<div class="card green"><h3>Solve problems</h3></div>
+</div>
+<div class="note">
+<p class="label">Important</p>
+<p class="line" style="font-size:40px"><b>Children cannot always do what they have never been taught.</b></p>
+</div>
+<aside>Walk the five and ask the room how old they were when they got good at each one — many of us are still working on managing frustration, and saying so out loud gets a laugh and makes the point. These are skills, like tying a shoelace or reading. We teach shoelaces patiently and repeatedly, and then we punish children for not having mastered waiting, which nobody ever actually taught them. Keep that closing sentence in your pocket — you will want it again when you reach Jamal.</aside>
+</section>
+<section id="sensory">
+<p class="eyebrow">Profile 4 of 5 · often linked to autism</p>
+<h2>Sensory processing difficulties</h2>
+<div class="row" style="flex:1; gap:22px">
+<div class="card see" style="flex:1">
+<p class="h">What you might see</p>
+<ul><li>Covering ears</li><li>Hiding</li><li>Crying</li><li>Refusing activities</li></ul>
+</div>
+<div class="card" style="flex:1; border-top-color:#9C6A0A">
+<h3>Possible triggers</h3>
+<div class="chips">
+<p class="chip g">Noise</p><p class="chip g">Bright lights</p><p class="chip g">Touch</p><p class="chip g">Crowds</p><p class="chip g">Strong smells</p>
+</div>
+</div>
+<div class="card help" style="flex:1">
+<p class="h">How you can help</p>
+<ul><li>Identify the triggers</li><li>Offer quiet spaces</li><li>Reduce unnecessary noise</li><li>Respect sensory needs</li></ul>
+</div>
+</div>
+<div class="note">
+<p class="label">Where this bites in our school</p>
+<p class="line">The lunch hall at noon. The bell. Assembly. A crowded corridor. These are the hardest minutes of the day for some children.</p>
+</div>
+<aside>This is the slide where the non-teaching staff become the experts, so hand it to them. Ask the cooks what the lunch hall sounds like at noon and ask the cleaners about the smell of the products they use. A child who melts down at 12:05 every day is not having a behaviour problem; they are having a noise problem. Ask the room to name one sensory trigger in this building that could realistically be reduced this term, and write it down.</aside>
+</section>
+<section id="developmental">
+<p class="eyebrow">Profile 5 of 5</p>
+<h2>Developmental delays</h2>
+<div class="row" style="flex:1; gap:26px">
+<div class="card see" style="flex:1">
+<p class="h">What you might see</p>
+<ul><li>Difficulty following instructions</li><li>Trouble with self-care skills</li><li>Delayed play skills</li><li>Social challenges</li></ul>
+</div>
+<div class="card help" style="flex:1">
+<p class="h">How you can help</p>
+<ul><li>Teach one step at a time</li><li>Repeat instructions</li><li>Model the behavior you want</li><li>Use visual supports</li></ul>
+</div>
+</div>
+<div class="note">
+<p class="label">Remember</p>
+<p class="line" style="font-size:36px"><b>Children develop at different rates.</b> Two four-year-olds in the same room can be two years apart.</p>
+</div>
+<aside>Short slide. The sentence that does the work is the last one: we group children by birthday, not by readiness, and then we are surprised when they cannot all do the same thing on the same morning. "Model the behavior you want" is worth one example — showing a child how to ask for a turn, in the moment, works where telling them to share does not.</aside>
+</section>
+<section id="comm-challenge" class="dark">
+<div class="tagrow"><p class="tag grp">Round 2 · in teams</p><p class="tag time">7 minutes</p></div>
+<h2 style="color:#FBF6EE">The communication challenge</h2>
+<div class="row grow">
+<div class="card" style="background:#2E4052; border-color:#3F5366; border-top-color:#F0B98E; color:#FBF6EE">
+<p class="num" style="color:#F0B98E">1</p><h3 style="color:#FBF6EE">One person gives the task</h3>
+<p class="body">Using only pictures and gestures. <b>No spoken words at all.</b> None.</p>
+</div>
+<div class="card" style="background:#2E4052; border-color:#3F5366; border-top-color:#F0B98E; color:#FBF6EE">
+<p class="num" style="color:#F0B98E">2</p><h3 style="color:#FBF6EE">The team completes it</h3>
+<p class="body">Build it, sort it, arrange it — whatever the task is. Still no talking.</p>
+</div>
+<div class="card" style="background:#2E4052; border-color:#3F5366; border-top-color:#F0B98E; color:#FBF6EE">
+<p class="num" style="color:#F0B98E">3</p><h3 style="color:#FBF6EE">Notice yourself</h3>
+<p class="body">What does your body do? Do you point harder? Laugh? Give up? Get irritated?</p>
+</div>
+</div>
+<p class="lead" style="color:#F0B98E">Rule: the first person to speak hands their turn to someone else.</p>
+<aside>Keep the task genuinely simple — build a tower in a set order, sort objects by colour then by size, lay the table for four. Simple is important, because the difficulty must come from the communication and not from the puzzle. Give the instruction-giver a few picture cards and nothing else. Expect noise, laughter and at least one person who gives up and folds their arms; that person is giving you the best debrief material in the room, so notice who it is. Enforce the no-speaking rule firmly and lightly.</aside>
+</section>
+<section id="comm-debrief">
+<div class="tagrow"><p class="tag">Talk about it</p><p class="tag time">4 minutes</p></div>
+<h2>How did that feel?</h2>
+<div class="row" style="flex:1; gap:26px">
+<div class="card coral" style="flex:1">
+<h3>Question one</h3>
+<p class="body" style="font-size:33px">“How did you feel when you couldn’t easily communicate, or understand what was expected of you?”</p>
+</div>
+<div class="card green" style="flex:1">
+<h3>Question two</h3>
+<p class="body" style="font-size:33px">“What changes to our classrooms, yard, kitchen or bus could make an autistic child feel safer?”</p>
+</div>
+</div>
+<div class="chips">
+<p class="chip t">A picture schedule on the wall</p>
+<p class="chip g">A warning before the bell</p>
+<p class="chip p">A quiet corner</p>
+<p class="chip c">The same seat each day</p>
+</div>
+<aside>Take the first question from the people who struggled most, not the ones who finished fastest. The words you are listening for are frustrated, stupid, rushed, embarrassed. Write them beside the list from the earlier reflection and point out that it is the same list. For the second question, push for answers from outside the classroom — the chips on screen are only starters. Collect what the room offers and promise to pass the list to whoever can act on it, then actually do that.</aside>
+</section>
+<section id="language">
+<p class="eyebrow">The power of language</p>
+<h2>Three sentences worth changing</h2>
+<div class="row" style="flex:1; gap:22px">
+<div class="col" style="flex:1">
+<div class="swap bad"><p class="label">Instead of</p><p class="line">“What’s wrong with you?”</p></div>
+<div class="swap good"><p class="label">Try</p><p class="line">“What happened?”</p></div>
+</div>
+<div class="col" style="flex:1">
+<div class="swap bad"><p class="label">Instead of</p><p class="line">“Stop crying.”</p></div>
+<div class="swap good"><p class="label">Try</p><p class="line">“I can see you’re upset. Let’s figure it out together.”</p></div>
+</div>
+<div class="col" style="flex:1">
+<div class="swap bad"><p class="label">Instead of</p><p class="line">“You know better.”</p></div>
+<div class="swap good"><p class="label">Try</p><p class="line">“Let’s practice a better way.”</p></div>
+</div>
+</div>
+<p class="lead">One asks what is wrong <i>with the child</i>. The other asks what is wrong <i>in the moment</i>.</p>
+<aside>Read each pair out loud in the tone each one is usually said in — the "instead of" line is rarely said cruelly, it is said by a tired adult at the end of a long morning, and the room needs to hear that you know it. "You know better" is the one to dwell on, because very often the child does not know better; that is exactly the gap. Notice that none of the three replacements lowers the expectation. They all still address the behaviour.</aside>
+</section>
+<section id="language-activity" class="teal">
+<div class="tagrow"><p class="tag" style="background:#FEF3E0; color:#22303F">Your turn · in pairs</p><p class="tag time">4 minutes</p></div>
+<h2 style="color:#F2FBFA">Rewrite these three</h2>
+<div class="col" style="flex:1; gap:16px">
+<div class="scen"><p class="n">1</p><p class="t">“Why can’t you just sit still like everybody else?”</p></div>
+<div class="scen"><p class="n">2</p><p class="t">“Big boys don’t cry.”</p></div>
+<div class="scen"><p class="n">3</p><p class="t">“If you do that again, you’re going to the office.”</p></div>
+</div>
+<p class="lead" style="color:#FEF3E0">Say the new version out loud to your partner. If it sounds strange in your mouth, change it until it doesn’t.</p>
+<aside>Insist they say the rewrites out loud rather than just writing them, because a sentence you have never spoken will not arrive when a child is screaming at you on a Tuesday. Take two or three versions of each. Number three is the richest: the rewrite usually keeps a boundary but adds the reason and the choice, something like "if the blocks get thrown again I will move them, and you can come back to them when you are ready". Praise answers that keep the limit in place — this is not about removing consequences.</aside>
+</section>
+<section id="every-adult">
+<p class="eyebrow">Why you are all in this room</p>
+<h2>Every adult makes a difference</h2>
+<div class="chips">
+<p class="chip t">Teachers</p>
+<p class="chip p">Assistants</p>
+<p class="chip g">Security officers</p>
+<p class="chip c">Cooks</p>
+<p class="chip t">Bus drivers</p>
+<p class="chip p">Cleaners</p>
+<p class="chip g">Administrative staff</p>
+<p class="chip c">Parents</p>
+</div>
+<div class="spacer"></div>
+<div class="note">
+<p class="label">Reflection</p>
+<p class="line" style="font-size:38px">A smile, a kind word or a calm response may change a child’s entire day.</p>
+</div>
+<p class="lead">Count how many adults a child meets before lunch. Gate. Bus. Corridor. Office. Classroom. Kitchen.</p>
+<aside>This is the slide for everyone who assumed this session was not really for them. Say it directly: a child who has already been shouted at twice before they reach the classroom door arrives in the red zone, and the teacher then spends an hour on something that started at the gate. The reverse is also true, and that is the hopeful version — the security officer who learns a child's name and greets them every morning is doing intervention work, whether or not anyone calls it that. Name a few people in the room if you can.</aside>
+</section>
+<section id="jamal-1" class="paper">
+<p class="eyebrow">Case study · read together</p>
+<h2>The boy who was always in trouble</h2>
+<div class="row" style="flex:1; gap:30px">
+<div class="col" style="flex:1.3">
+<p class="story">Four-year-old Jamal was known as <b>“the difficult child.”</b></p>
+<p class="story">Every day, someone had something to report.</p>
+<div class="card see" style="padding:20px 26px">
+<ul><li>“Jamal hit another child.”</li><li>“Jamal threw the blocks.”</li><li>“Jamal refused to follow directions.”</li></ul>
+</div>
+<p class="story">Teachers and staff became frustrated. The adults anticipated problems before he could even enter the room — and they began to label him.</p>
+</div>
+<div class="col" style="flex:1">
+<p class="story">One Monday morning a new teacher, <b>Miss Ellie</b>, sat quietly beside Jamal and watched.</p>
+<p class="story">She saw straight away that he had very limited language. During play he had big emotions and no words for them. He could not control his impulses, could not wait his turn, did not yet know how to settle himself.</p>
+<p class="story">Skills that take time — and a supportive adult to help build them.</p>
+</div>
+</div>
+<aside>Read this aloud yourself rather than asking the room to read silently; the story works far better spoken. Slow down on the three reports and let them land as a list, because that is what Jamal's file looks like. Then change your tone completely for Miss Ellie's paragraph. The phrase to lean on is "sat quietly and watched" — she did not intervene, correct or manage. She gathered information first, which is the entire method of this session.</aside>
+</section>
+<section id="jamal-2" class="dark center">
+<p class="story" style="color:#C7D5DF; font-size:32px">He was sitting alone now, quietly turning a block over and over in his hands. For a moment she imagined what it must feel like to be four years old and hear your name more often for what you have done wrong than for what you have done right.</p>
+<p class="pull" style="color:#FBF6EE">Every adult seemed to see the behavior.<br>But who was seeing the little boy?</p>
+<p class="story" style="color:#C7D5DF; font-size:32px">Jamal glanced up. Their eyes met for just a second. There was no defiance there. No mischief. Just a child trying to make sense of a world that seemed disappointed in him before he even had a chance.</p>
+<p class="pull" style="color:#F0B98E; font-size:44px">How many times had Jamal been punished for skills he had never been taught?<br>How many times had adults mistaken a struggle for a choice?</p>
+<aside>This is the emotional centre of the session. Read it slowly and resist filling the pause afterwards — count to five in your head before you move. If the room is quiet, that is the slide working. The two questions in gold are the ones to let hang in the air; do not answer them, because the discussion slide is next and the room should arrive at it still holding them.</aside>
+</section>
+<section id="jamal-questions">
+<div class="tagrow"><p class="tag grp">Small groups</p><p class="tag time">7 minutes</p></div>
+<h2>Talk about Jamal</h2>
+<div class="row grow">
+<div class="card coral">
+<p class="num">1</p>
+<p class="body">How might Jamal’s future have been different if Miss Ellie had accepted the label of “difficult child” instead of taking the time to understand his needs?</p>
+</div>
+<div class="card gold">
+<p class="num">2</p>
+<p class="body">What does this story teach us about the difference between seeing behavior as a <b>problem</b> and seeing behavior as a form of <b>communication</b>?</p>
+</div>
+<div class="card green">
+<p class="num">3</p>
+<p class="body">How can we balance setting boundaries for behavior while still showing empathy for a child’s developmental challenges?</p>
+</div>
+</div>
+<div class="note">
+<p class="label">And one more, quietly</p>
+<p class="line" style="font-size:36px">If Jamal were your child, would you want adults to label him — or to look deeper?</p>
+</div>
+<aside>Give each group one question rather than all three, then take them in order; it keeps the discussion sharper and fits the time. Question three is the most important one for this audience, because somebody is always worried that understanding means letting children do as they please. Make sure that group reports last and that you reinforce their answer: boundaries stay, the response changes. The final question is best asked quietly, as the groups are settling, and not answered out loud at all.</aside>
+</section>
+<section id="checklist" class="paper">
+<p class="eyebrow">What Miss Ellie actually did</p>
+<h2>Four places to look before you label</h2>
+<div class="row grow">
+<div class="card"><p class="num">1</p><h3>Developmental</h3><p class="mini">Language, play skills, self-care, waiting, turn-taking. What has this child actually been taught yet?</p></div>
+<div class="card purple"><p class="num">2</p><h3>Social and emotional</h3><p class="mini">Friendships, regulation, confidence. Does this child have words for what they feel?</p></div>
+<div class="card coral"><p class="num">3</p><h3>Physical and health</h3><p class="mini">Hearing, vision, sleep, hunger, illness, pain. The simplest explanations are checked first.</p></div>
+<div class="card green"><p class="num">4</p><h3>Environment and classroom</h3><p class="mini">Noise, seating, routine, transitions, the time of day it always happens.</p></div>
+</div>
+<div class="note">
+<p class="label">Take this with you</p>
+<p class="line">Next time a child is “being difficult”, pick one column and look there first. You do not need a diagnosis to do this.</p>
+</div>
+<aside>This is the practical takeaway, so slow down and make sure everyone writes the four headings down. Say that the fourth column is where the quickest wins live: a child who melts down at the same time every day is usually telling you about a transition, a noise or an empty stomach rather than about defiance. Point out that this is a noticing tool and not an assessment, and that anyone in the room can use it — the cook who notices a child never eats breakfast has filled in column three.</aside>
+</section>
+<section id="close" class="coral center" data-transition="fade">
+<p class="eyebrow">Key message</p>
+<h1 style="font-size:116px">Every behavior<br>has a story.</h1>
+<p class="lead" style="color:#FEF3E0; max-width:1400px">Sometimes the child everyone calls “the problem” is the child who needs understanding the most.</p>
+<p class="small">Thank you — Keimon Archibald-Lake · Learning Specialist, St. Kitts Spectrum Services Centre</p>
+<aside>Close on the message the session opened with, so the room hears the whole thing as one argument. If there is time for one closing ask, make it small and concrete: name one child you will look at differently tomorrow, and one of the four columns you will check first. Do not ask anyone to say it out loud. Then thank them, especially the staff who do not usually get invited to professional development.</aside>
+</section>
+</div></div>
+<div id="notes" aria-live="polite"></div>
+<nav id="bar" aria-label="Slide controls">
+<button id="prev" aria-label="Previous slide">‹ Prev</button>
+<span id="count"></span>
+<button id="next" aria-label="Next slide">Next ›</button>
+<button id="nbtn" aria-pressed="false">Notes (N)</button>
+<button id="fs">Full screen (F)</button>
+</nav>
+<script>
+const deck=document.getElementById('deck'), S=[...deck.children], n=S.length;
+let i=0;
+function fit(){ const s=Math.min(innerWidth/1920, innerHeight/1080); deck.style.transform='scale('+s+')'; }
+function show(k){
+  i=Math.max(0,Math.min(n-1,k));
+  S.forEach((s,j)=>s.classList.toggle('active',j===i));
+  document.getElementById('count').textContent=(i+1)+' / '+n;
+  const a=S[i].querySelector('aside'); document.getElementById('notes').textContent=a?a.textContent:'';
+  history.replaceState(null,'','#slide-'+(i+1));
+}
+function hash(){ const m=location.hash.match(/slide-(\d+)/); return m?+m[1]-1:0; }
+function notes(){ const on=document.body.classList.toggle('show-notes'); document.getElementById('nbtn').setAttribute('aria-pressed',on); }
+function full(){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }
+addEventListener('resize',fit);
+addEventListener('hashchange',()=>show(hash()));
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)&&e.target.tagName!=='BUTTON'){e.preventDefault();show(i+1);}
+  else if(['ArrowRight','PageDown'].includes(e.key)){show(i+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1);}
+  else if(e.key==='Home')show(0); else if(e.key==='End')show(n-1);
+  else if(e.key==='n'||e.key==='N')notes(); else if(e.key==='f'||e.key==='F')full();
+});
+document.getElementById('stage').addEventListener('click',e=>show(e.clientX<innerWidth/3?i-1:i+1));
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{ if(tx===null)return; const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50)show(d<0?i+1:i-1); tx=null; });
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('nbtn').onclick=notes;
+document.getElementById('fs').onclick=full;
+fit(); show(hash());
+</script>
+</body>
+</html>
